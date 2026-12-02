@@ -1,4 +1,7 @@
 @import "tailwindcss";
+
+/* The site is always dark: dark: utilities apply whenever <html> has class="dark". */
+@custom-variant dark (&:where(.dark, .dark *));
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
 @layer utilities {
@@ -195,4 +198,12 @@ html {
   ::-webkit-scrollbar-thumb:hover {
     background: #9ca3af;
   }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #111827; /* gray-900 */
 }

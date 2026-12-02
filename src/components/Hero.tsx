@@ -106,7 +106,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Social links inline on small screens (the corner ones sit over the light panel) */}
+            {/* Social links inline on small screens (the corner ones would overlap the icon panel) */}
             <div className="flex gap-4 pt-2 lg:hidden">
               <SocialLink href="https://www.linkedin.com/in/spandanchakrabarty" icon={Linkedin} label="LinkedIn" />
               <SocialLink href="https://github.com/spandan3" icon={Github} label="GitHub" />
@@ -117,18 +117,18 @@ export default function Hero() {
       </div>
 
       {/* Right Side - Light Background with Enhanced Floating Icons */}
-      <div className="flex-1 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden flex items-center justify-center">
+      <div className="flex-1 bg-gradient-to-br from-gray-800 to-gray-900 border-l border-white/5 relative overflow-hidden flex items-center justify-center">
         {/* Animated Background Shapes */}
         <div className="absolute inset-0">
-          <div className="absolute top-10 right-10 w-32 h-32 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full opacity-30 animate-pulse-slow"></div>
-          <div className="absolute bottom-16 left-10 w-24 h-24 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full opacity-40 animate-pulse-slow delay-1000"></div>
-          <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-full opacity-35 animate-pulse-slow delay-2000"></div>
+          <div className="absolute top-10 right-10 w-32 h-32 bg-gradient-to-br from-blue-500/30 to-blue-700/20 rounded-full opacity-40 animate-pulse-slow"></div>
+          <div className="absolute bottom-16 left-10 w-24 h-24 bg-gradient-to-br from-purple-500/30 to-purple-700/20 rounded-full opacity-40 animate-pulse-slow delay-1000"></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-gradient-to-br from-green-500/30 to-green-700/20 rounded-full opacity-35 animate-pulse-slow delay-2000"></div>
         </div>
 
         {/* Central 3D Laptop with Glow Effect */}
         <div className="relative z-10 group">
           <div className="absolute inset-0 bg-blue-400 rounded-full blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 animate-pulse-glow"></div>
-          <Laptop className="w-32 h-32 text-gray-700 relative z-10 animate-float-central group-hover:text-blue-600 transition-colors duration-300" />
+          <Laptop className="w-32 h-32 text-gray-300 relative z-10 animate-float-central group-hover:text-blue-400 transition-colors duration-300" />
         </div>
 
         {/* Enhanced Floating Icons with Hover Effects */}
@@ -165,7 +165,7 @@ export default function Hero() {
           />
           <FloatingIcon
             icon={Github}
-            className="absolute top-16 right-1/3 text-gray-600"
+            className="absolute top-16 right-1/3 text-gray-400"
             size="w-12 h-12"
             delay="animate-float-delay-6"
           />
