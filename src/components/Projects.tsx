@@ -63,13 +63,18 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <div className="container mx-auto px-6 py-12 max-w-4xl">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mb-10"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Home
-        </Link>
+        <nav className="flex items-center justify-between mb-10 text-sm font-medium">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Home
+          </Link>
+          <Link to="/experience" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
+            Experience
+          </Link>
+        </nav>
 
         <div className="text-center mb-16 animate-fade-in">
           <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">My Projects</h1>

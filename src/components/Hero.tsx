@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-const typewriterTexts = ["I build fast sites", "I craft clean code", "I love predicting with ML", "I create digital experiences"]
+const typewriterTexts = ["I build ML systems", "I ship full-stack apps", "I build tools for LLM agents", "I love predicting with ML"]
 
 export default function Hero() {
   const [currentTextIndex, setCurrentTextIndex] = useState(0)
@@ -55,7 +55,7 @@ export default function Hero() {
 
       {/* Social Links - Bottom Left */}
       <div className="absolute bottom-8 left-8 z-20 hidden lg:flex gap-4">
-        <SocialLink href="https://www.linkedin.com/in/spandan-chakrabarty-86b619287" icon={Linkedin} label="LinkedIn" />
+        <SocialLink href="https://www.linkedin.com/in/spandanchakrabarty" icon={Linkedin} label="LinkedIn" />
         <SocialLink href="https://github.com/spandan3" icon={Github} label="GitHub" />
         <SocialLink href="/resume.pdf" icon={FileText} label="Resume" />
       </div>
@@ -82,26 +82,33 @@ export default function Hero() {
             {/* Subtitle */}
             <div className="overflow-hidden">
               <p className="text-lg text-gray-400 animate-slide-up-delay-2">
-                I am a second year CS Student at the University of Waterloo passionate about machine learning and creating beautiful, functional web experiences
+                Computer Science student at the University of Waterloo and AI/ML engineer. I build machine learning systems and the full-stack apps around them, from ICU mortality research to autonomous racing and LLM agents.
               </p>
             </div>
 
-            {/* Enhanced CTA Button */}
-            <div className="pt-4 animate-fade-in-delay">
-                <Link to="/projects">
-                    <button className="group relative bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl overflow-hidden">
-                        <span className="relative z-10 flex items-center gap-2">
-                        View My Work
-                        <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                        </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </button>
-                </Link>
+            {/* Calls to action */}
+            <div className="pt-4 flex flex-wrap gap-4 animate-fade-in-delay">
+              <Link
+                to="/projects"
+                className="group relative bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl overflow-hidden"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  View My Work
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </span>
+                <span className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              </Link>
+              <Link
+                to="/experience"
+                className="px-8 py-4 rounded-lg font-semibold text-lg text-white border border-white/30 bg-white/5 hover:bg-white/15 hover:border-white/50 transition-all duration-300"
+              >
+                Experience
+              </Link>
             </div>
 
             {/* Social links inline on small screens (the corner ones sit over the light panel) */}
             <div className="flex gap-4 pt-2 lg:hidden">
-              <SocialLink href="https://www.linkedin.com/in/spandan-chakrabarty-86b619287" icon={Linkedin} label="LinkedIn" />
+              <SocialLink href="https://www.linkedin.com/in/spandanchakrabarty" icon={Linkedin} label="LinkedIn" />
               <SocialLink href="https://github.com/spandan3" icon={Github} label="GitHub" />
               <SocialLink href="/resume.pdf" icon={FileText} label="Resume" />
             </div>
