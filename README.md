@@ -1,13 +1,15 @@
 # Spandan's Portfolio
 
-My personal site: a short intro, links to my GitHub, LinkedIn and resume, and a
-page of the projects I'm proudest of.
+My personal site: a short intro, my experience, education and skills, links to
+my GitHub, LinkedIn and resume, and the projects I'm proudest of.
 
 **Live:** [spandan-dev.vercel.app](https://spandan-dev.vercel.app)
 
-| Home | Projects |
+![Home page](docs/screenshots/home.png)
+
+| Experience | Projects |
 | --- | --- |
-| ![Home page](docs/screenshots/home.png) | ![Projects page](docs/screenshots/projects.png) |
+| ![Experience page](docs/screenshots/experience.png) | ![Projects page](docs/screenshots/projects.png) |
 
 ## Featured projects
 
@@ -19,7 +21,9 @@ page of the projects I'm proudest of.
 | [FinanceAI](https://github.com/spandan3/personal-finance-tracker) | Expense tracker with automatic transaction categorisation |
 | [Smart Waste Classifier](https://github.com/spandan3/smart-waste-classifier) | ConvNeXt-Tiny image classifier served with ONNX Runtime |
 
-The project list lives in [`src/components/Projects.tsx`](src/components/Projects.tsx).
+The project list lives in [`src/components/Projects.tsx`](src/components/Projects.tsx);
+experience, education and skills are in [`src/components/Experience.tsx`](src/components/Experience.tsx)
+and mirror `public/resume.pdf`.
 
 ## Tech stack
 
