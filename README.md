@@ -1,18 +1,44 @@
-# 🧑‍💻 Spandan's Developer Portfolio
+# Spandan's Portfolio
 
-This is my personal portfolio website showcasing my projects, skills, and resume. Built with modern web technologies and fully responsive design.
+My personal site: a short intro, links to my GitHub, LinkedIn and resume, and a
+page of the projects I'm proudest of.
 
-## 🚀 Features
+**Live:** [spandan-dev.vercel.app](https://spandan-dev.vercel.app)
 
-- 📄 View and download my resume
-- 🧠 Showcases multiple projects with descriptions and tech stacks
-- 🌐 Responsive design for all screen sizes
-- ⚡ Fast performance with Vite
-- 🧩 Modular code structure using React + TypeScript
+| Home | Projects |
+| --- | --- |
+| ![Home page](docs/screenshots/home.png) | ![Projects page](docs/screenshots/projects.png) |
 
-## 🛠 Tech Stack
+## Featured projects
 
-- **Frontend**: React, Vite, TypeScript, Tailwind CSS, ShadCN
-- **Icons**: Lucide-react
-- **Routing**: React Router DOM
-- **Deployment**: Vercel
+| Project | What it is |
+| --- | --- |
+| [F1 Race Predictor](https://github.com/spandan3/f1-project) | LightGBM learning-to-rank model for F1 finishing order, FastAPI + React, with an F1 data assistant |
+| [SentimentFlow](https://github.com/spandan3/sentiment-flow) | Support-call QA: sentiment timeline, key moments and a transparent QA score per call |
+| [Poker Puzzle Trainer](https://github.com/spandan3/poker-puzzle-trainer) | Heads-up No-Limit Hold'em trainer that grades decisions by expected value |
+| [FinanceAI](https://github.com/spandan3/personal-finance-tracker) | Expense tracker with automatic transaction categorisation |
+| [Smart Waste Classifier](https://github.com/spandan3/smart-waste-classifier) | ConvNeXt-Tiny image classifier served with ONNX Runtime |
+
+The project list lives in [`src/components/Projects.tsx`](src/components/Projects.tsx).
+
+## Tech stack
+
+React 19, TypeScript, Vite, Tailwind CSS 4, React Router and Lucide icons,
+deployed on Vercel.
+
+## Run it locally
+
+Requires Node 20.19+ (or 22.12+).
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+```
+
+```bash
+npm run lint
+npm run build     # production build in dist/
+npm run preview   # serve the build locally
+```
+
+The resume linked from the home page is `public/resume.pdf`.
