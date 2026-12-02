@@ -1,110 +1,122 @@
-import { ExternalLink, Github } from "lucide-react"
+import { Link } from "react-router-dom"
+import { ArrowLeft, ExternalLink, Github, type LucideIcon } from "lucide-react"
 
-const projects = [
+type Project = {
+  title: string
+  description: string
+  highlight: string
+  technologies: string[]
+  liveUrl?: string
+  githubUrl: string
+}
+
+// Descriptions and numbers match each repository's README.
+const projects: Project[] = [
   {
-    title: "F1 Race Prediction & Analytics (Work in Progress)",
+    title: "F1 Race Predictor",
     description:
-      "A full-stack machine learning system for predicting Formula 1 race outcomes and analyzing driver/team performance trends. Uses historical and real-time data from the FastF1 API to generate insights on qualifying, pit stops, tyre strategies, and weather impacts. Future update includes a live dashboard and a natural language chat assistant for race queries.",
-    technologies: [
-      "Python", "Pandas", "NumPy", "LightGBM", "FastF1 API",
-      "React", "Tailwind CSS", "D3.js", "Recharts",
-      "FastAPI", "PyTorch", "FAISS/Qdrant"
-    ],
-    liveUrl: null,
-    githubUrl: "https://github.com/spandan3/f1-project"
+      "Predicts the finishing order of Formula 1 races from pre-race data (qualifying, recent driver and team form, weather) with a LightGBM learning-to-rank model. A FastAPI backend serves predictions for every race since 2018 and upcoming ones, and an F1 data assistant answers questions with rule-based SQL, falling back to an LLM that writes validated, read-only queries.",
+    highlight:
+      "Podium hit rate 0.778 vs 0.750 for the grid-order baseline on the held-out 2025 season (NDCG@3 0.836 vs 0.840), after fixing look-ahead leakage in the form features.",
+    technologies: ["Python", "LightGBM", "Optuna", "FastF1", "FastAPI", "SQL", "React", "TypeScript"],
+    liveUrl: "https://predict-f1.vercel.app",
+    githubUrl: "https://github.com/spandan3/f1-project",
   },
   {
-    title: "AI-Powered Personal Finance Tracker",
+    title: "SentimentFlow: Support Call QA",
     description:
-        "An intelligent personal finance tracker that categorizes transactions using a trained FastAI model and provides secure, user-specific dashboards. Includes real-time visualizations and cloud-hosted architecture for seamless insights into spending patterns.",
-    technologies: [ "React", "Vite", "TypeScript", "Tailwind CSS", "Flask", "FastAI", "Supabase", "PostgreSQL" ],
-    liveUrl: "https://personal-financeai-tracker.vercel.app/", 
-    githubUrl: "https://github.com/spandan3/personal-finance-tracker"
+      "Upload a customer-support call (a transcript or a recording) and get a turn-by-turn customer sentiment timeline, flagged key moments (escalation requests, churn risk, sentiment drops, empathy, resolution) and a transparent 0–100 QA scorecard that shows the evidence behind every point. Runs locally with zero external services; audio is transcribed with faster-whisper or an OpenAI-compatible API.",
+    highlight:
+      "A customer-support lexicon lifts VADER from 70.0% to 81.7% accuracy on a hand-labelled set of 120 support-call utterances.",
+    technologies: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "VADER", "faster-whisper", "React", "TypeScript", "Recharts"],
+    githubUrl: "https://github.com/spandan3/sentiment-flow",
+  },
+  {
+    title: "Poker Puzzle Trainer",
+    description:
+      "A heads-up No-Limit Hold'em trainer. It deals you a spot, grades your decision by expected value against the range of hands a model opponent could hold (never by how the hand turned out), shows the maths, and tracks your progress and leaks. You can also play full hands against a bot and have each decision analysed. A local LLM can optionally reword explanations, but every equity, pot-odds and EV number is computed by code.",
+    highlight: "One-process FastAPI + React app with unit and Playwright end-to-end tests, run in CI on Windows and macOS.",
+    technologies: ["Python", "FastAPI", "uv", "React", "TypeScript", "Vite", "Ollama", "Playwright"],
+    githubUrl: "https://github.com/spandan3/poker-puzzle-trainer",
+  },
+  {
+    title: "FinanceAI: Personal Finance Tracker",
+    description:
+      "A full-stack expense tracker that categorises transactions automatically: well-known merchants are matched by keyword and everything else goes to a TF-IDF + logistic regression model built for messy bank-statement text. Includes CSV import with review, a spending dashboard, JWT auth and a demo account with six months of data.",
+    highlight:
+      "61% accuracy (macro-F1 0.62, 7 classes) on descriptions the model never saw, from a 170 KB model that replaced a 127 MB fastai network.",
+    technologies: ["Python", "FastAPI", "scikit-learn", "SQLAlchemy", "PostgreSQL", "React", "TypeScript", "Tailwind CSS"],
+    githubUrl: "https://github.com/spandan3/personal-finance-tracker",
   },
   {
     title: "Smart Waste Classifier",
     description:
-        "A web app that classifies waste types (plastic, paper, metal, etc.) using a FastAI-powered ML model and offers recycling tips. Users can upload images to receive categorized results with confidence scores, all within a responsive, modern interface.",
-    technologies: [
-        "React", "Vite", "TypeScript", "Tailwind CSS", 
-        "Flask", "CNN Model", "Python", "REST API"
-    ],
-    liveUrl: "https://smart-waste-classifier.vercel.app/",
-    githubUrl: "https://github.com/spandan3/smart-waste-classifier"
-  },
-  {
-    title: "Personal Portfolio Website",
-    description:
-        "A modern, responsive portfolio website built with Vite, React, and Tailwind CSS. Features a custom hero section, animated elements, project showcase, and integrated resume and social links.",
-    technologies: ["Vite", "React", "TypeScript", "Tailwind CSS",],
-    liveUrl: "https://spandan-dev.vercel.app/", 
-    githubUrl: "https://github.com/spandan3/portfolio" 
-  },
-  {
-    title: "Online Student Portal",
-    description:
-        "An AI-enhanced digital student portal designed to reduce manual effort, promote sustainability, and centralize student services. Features include automated attendance via face recognition, intelligent photo and certificate sorting, a personal event planner, and a 'Sustainable Tip of the Day'.",
-    technologies: [
-        "Flask", "Python", "OpenCV", "face_recognition", 
-        "MySQL", "HTML", "CSS"
-    ],
-    liveUrl: null, 
-    githubUrl: "https://github.com/spandan3/Student_Portal"
-  },
-  {
-    title: "Caffeine Tracker",
-    description:
-        "A full-stack web app that allows users to log and monitor daily caffeine intake. Features secure Firebase-based authentication, local data persistence for a smooth UX, and a clean, responsive interface designed to help users manage their caffeine habits.",
-    technologies: [
-        "React.js", "HTML", "CSS", "JavaScript",
-        "Firebase Authentication", "Firebase Realtime Database"
-    ],
-    liveUrl: "https://cafflog.netlify.app",
-    githubUrl: "https://github.com/spandan3/cafflog"
+      "Take a photo of an item and find out which bin it belongs in. A fine-tuned ConvNeXt-Tiny classifies it as cardboard, glass, metal, paper, plastic or trash, shows the probability for every class, and gives disposal tips. Built for phones, with hardened image handling.",
+    highlight:
+      "97.4% accuracy on 1,010 held-out TrashNet photos. Exported to float16 ONNX (57 MB) and served without PyTorch in about 25 ms per image on a CPU.",
+    technologies: ["Python", "fastai", "PyTorch", "ONNX Runtime", "FastAPI", "React", "TypeScript", "Tailwind CSS"],
+    githubUrl: "https://github.com/spandan3/smart-waste-classifier",
   },
 ]
 
-export default function Portfolio() {
+export default function Projects() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <div className="container mx-auto px-6 py-16 max-w-4xl">
-        {/* Header Section */}
+      <div className="container mx-auto px-6 py-12 max-w-4xl">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mb-10"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Home
+        </Link>
+
         <div className="text-center mb-16 animate-fade-in">
           <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">My Projects</h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            A collection of projects I've built, ranging from full-stack applications to creative experiments.
+            Machine learning systems and full-stack apps. Each one runs locally in a few minutes, with tests and an
+            honest write-up of how well it works.
           </p>
         </div>
 
-        {/* Projects Grid */}
         <div className="space-y-8">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
+
+        <p className="text-center text-gray-500 dark:text-gray-400 mt-16">
+          More on{" "}
+          <a
+            href="https://github.com/spandan3"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            GitHub
+          </a>
+          .
+        </p>
       </div>
     </div>
   )
 }
 
-function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <div
+    <article
       className="group bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 p-8 border border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 animate-slide-up-stagger"
       style={{ animationDelay: `${index * 0.1}s` }}
     >
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-        {/* Content Section */}
         <div className="flex-1 space-y-4">
-          {/* Project Title */}
           <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
             {project.title}
           </h2>
-
-          {/* Project Description */}
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">{project.description}</p>
-
-          {/* Technologies */}
+          <p className="text-gray-800 dark:text-gray-200 leading-relaxed border-l-4 border-blue-500 pl-4">
+            {project.highlight}
+          </p>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <TechBadge key={tech} tech={tech} />
@@ -112,17 +124,12 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex gap-3 lg:flex-col lg:items-end">
-          {project.liveUrl && (
-            <ActionButton href={project.liveUrl} icon={ExternalLink} label="Live Demo" variant="primary" />
-          )}
-          {project.githubUrl && (
-            <ActionButton href={project.githubUrl} icon={Github} label="Github Repo" variant="secondary" />
-          )}
+          {project.liveUrl && <ActionButton href={project.liveUrl} icon={ExternalLink} label="Live Demo" variant="primary" />}
+          <ActionButton href={project.githubUrl} icon={Github} label="Code" variant="secondary" />
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 
@@ -141,12 +148,12 @@ function ActionButton({
   variant,
 }: {
   href: string
-  icon: any
+  icon: LucideIcon
   label: string
   variant: "primary" | "secondary"
 }) {
   const baseClasses =
-    "inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
+    "inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg whitespace-nowrap"
   const variantClasses =
     variant === "primary"
       ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-blue-500/25"
