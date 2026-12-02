@@ -12,6 +12,7 @@ import {
   Linkedin,
   FileText,
   ArrowRight,
+  type LucideIcon,
 } from "lucide-react"
 
 const typewriterTexts = ["I build fast sites", "I craft clean code", "I love predicting with ML", "I create digital experiences"]
@@ -53,7 +54,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/20 via-transparent to-purple-900/20"></div>
 
       {/* Social Links - Bottom Left */}
-      <div className="absolute bottom-8 left-8 z-20 flex gap-4">
+      <div className="absolute bottom-8 left-8 z-20 hidden lg:flex gap-4">
         <SocialLink href="https://www.linkedin.com/in/spandan-chakrabarty-86b619287" icon={Linkedin} label="LinkedIn" />
         <SocialLink href="https://github.com/spandan3" icon={Github} label="GitHub" />
         <SocialLink href="/resume.pdf" icon={FileText} label="Resume" />
@@ -96,6 +97,13 @@ export default function Hero() {
                         <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </button>
                 </Link>
+            </div>
+
+            {/* Social links inline on small screens (the corner ones sit over the light panel) */}
+            <div className="flex gap-4 pt-2 lg:hidden">
+              <SocialLink href="https://www.linkedin.com/in/spandan-chakrabarty-86b619287" icon={Linkedin} label="LinkedIn" />
+              <SocialLink href="https://github.com/spandan3" icon={Github} label="GitHub" />
+              <SocialLink href="/resume.pdf" icon={FileText} label="Resume" />
             </div>
           </div>
         </div>
@@ -173,7 +181,7 @@ function FloatingIcon({
   size,
   delay,
 }: {
-  icon: any
+  icon: LucideIcon
   className: string
   size: string
   delay: string
@@ -194,7 +202,7 @@ function SocialLink({
   label,
 }: {
   href: string
-  icon: any
+  icon: LucideIcon
   label: string
 }) {
   return (
